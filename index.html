@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета обратной связи · Кері байланыс сауалнамасы</title>
+<style>
+:root{--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--bg:#f5f6f8;--card:#fff;--acc:#1f5eff;--acc-soft:#eaf0ff;--err:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+header{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px;border-top:6px solid var(--acc)}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.3}
+header .h1kz{font-size:18px;color:var(--muted);font-weight:600;margin:0 0 10px}
+header .meta{color:var(--muted);font-size:14px}
+.progress{height:6px;background:var(--line);border-radius:3px;margin:14px 0 4px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--acc);width:20%;transition:width .3s}
+.pinfo{font-size:13px;color:var(--muted)}
+.step{display:none}.step.active{display:block}
+.step>h2,.step>div>h2{font-size:19px;margin:8px 0 12px;line-height:1.35}
+.kz{color:var(--muted);font-weight:normal}
+h2 .kz{font-weight:600}
+.intro{margin:0 0 8px}
+.session{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em}
+.session h3{margin:8px 0 2px;font-size:17px;line-height:1.35}
+.sub{color:var(--muted);font-size:14px}
+.speaker{font-size:14px;color:var(--ink);margin:4px 0 6px;font-style:italic}
+.step>.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.session .q{padding-top:14px;margin-top:10px;border-top:1px dashed var(--line)}
+.ql{display:block;font-weight:600;margin-bottom:10px}
+.ql .kz{font-weight:500}
+.n{display:inline-block;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;text-align:center;line-height:24px;margin-right:8px;vertical-align:1px}
+.n:empty{display:none}
+.star{color:var(--err)}
+input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfd4dc;border-radius:10px;background:#fff;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px}
+.r input,.c input{position:absolute;opacity:0;pointer-events:none}
+.r span{display:flex;align-items:center;justify-content:center;height:46px;border:1.5px solid #cfd4dc;border-radius:10px;font-weight:700;font-size:18px;cursor:pointer;background:#fff;transition:.15s}
+.r span:hover{border-color:var(--acc)}
+.r input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.r input:focus-visible+span,.c input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:12px;max-width:420px;font-size:12px;color:var(--muted);margin-top:6px}
+.ends span:last-child{text-align:right}
+.choices{display:flex;flex-direction:column;gap:8px}
+.c{position:relative}
+.c span{display:block;padding:11px 14px 11px 42px;border:1.5px solid #cfd4dc;border-radius:10px;cursor:pointer;background:#fff;position:relative}
+.c span:before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid #98a2b3;border-radius:50%}
+.c input:checked+span{border-color:var(--acc);background:var(--acc-soft)}
+.c input:checked+span:before{border-color:var(--acc);box-shadow:inset 0 0 0 3px #fff;background:var(--acc)}
+.err{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.q.invalid .err{display:block}
+.q.invalid .scale span,.q.invalid .c span{border-color:var(--err)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+button{font:inherit;font-weight:600;border-radius:10px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--acc)}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:disabled{opacity:.6;cursor:wait}
+.btn-s{background:#fff;color:var(--acc)}
+.btn-s[hidden]{display:block;visibility:hidden}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:48px 24px}
+.done .big{font-size:48px}
+.done h2{margin:8px 0}
+.senderr{display:none;color:var(--err);margin-top:10px;text-align:right}
+[data-hidden]{display:none!important}
+@media (max-width:480px){.r span{height:42px}.ends{font-size:11px}button{padding:12px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Анкета обратной связи по итогам семинара</h1>
+    <div class="h1kz">Семинар қорытындысы бойынша кері байланыс сауалнамасы</div>
+    <div class="meta">19–20 декабря · 3-й и 4-й потоки &nbsp;|&nbsp; 19–20 желтоқсан · 3- және 4-лег</div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="pinfo" id="pinfo">Шаг 1 из 5 / 1-қадам, барлығы 5</div>
+  </header>
+
+  <form name="seminar-feedback" id="f" novalidate>
+    <p hidden><label>Не заполняйте: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+    
+<div class="step" data-step="1">
+  <h2>Шаг 1. Общая информация <span class="kz">/ Жалпы ақпарат</span></h2>
+  <p class="intro">Анкета построена по сессиям семинара. Вы увидите только сессии своего потока. Имя можно не указывать.</p>
+  <p class="intro kz">Сауалнама семинар сессиялары бойынша құрылған. Сіз тек өз легіңізге арналған сессияларды көресіз. Атыңызды көрсетпеуге болады.</p>
+  
+<div class="q" data-name="fio">
+  <label class="ql"><span class="n">1</span>ФИО (по желанию) <span class="kz">/ Аты-жөні (қалауыңыз бойынша)</span></label>
+  <input type="text" name="fio" placeholder="Ваш ответ / Жауабыңыз">
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+  
+<div class="q" data-name="stream" data-required="1">
+  <div class="ql"><span class="n">2</span>Ваш поток <span class="kz">/ Сіздің легіңіз</span> <b class="star">*</b></div>
+  <div class="choices"><label class="c"><input type="radio" name="stream" value="3 поток"><span>3 поток / 3-лег</span></label><label class="c"><input type="radio" name="stream" value="4 поток"><span>4 поток / 4-лег</span></label></div>
+  <div class="err">Пожалуйста, выберите вариант / Нұсқаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="track" data-required="1" data-show="stream=3 поток">
+  <div class="ql"><span class="n">3</span>Ваш профтрек <span class="kz">/ Сіздің профтрегіңіз</span> <b class="star">*</b></div>
+  <div class="choices"><label class="c"><input type="radio" name="track" value="Research"><span>Research</span></label><label class="c"><input type="radio" name="track" value="Educational Management"><span>Educational Management</span></label></div>
+  <div class="err">Пожалуйста, выберите вариант / Нұсқаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="subject" data-required="1" data-show="stream=4 поток">
+  <div class="ql"><span class="n">3</span>Ваш предмет <span class="kz">/ Сіздің пәніңіз</span> <b class="star">*</b></div>
+  <div class="choices"><label class="c"><input type="radio" name="subject" value="Казахский язык"><span>Казахский язык / Қазақ тілі</span></label><label class="c"><input type="radio" name="subject" value="Математика"><span>Математика</span></label><label class="c"><input type="radio" name="subject" value="Физика"><span>Физика</span></label><label class="c"><input type="radio" name="subject" value="Химия / биология"><span>Химия / биология</span></label><label class="c"><input type="radio" name="subject" value="География"><span>География</span></label></div>
+  <div class="err">Пожалуйста, выберите вариант / Нұсқаны таңдаңыз</div>
+</div>
+</div>
+<div class="step" data-step="2">
+  <h2>Шаг 2. День 1 — 19 декабря <span class="kz">/ 1-күн — 19 желтоқсан</span></h2>
+  
+<section class="session">
+  <div class="tag">Сессия 1</div>
+  <h3>«Жинақтаудан әрекетке»: деректерді тиімді қолдану</h3><div class="sub">Улучшение практики на основе данных и обратной связи, часть 1</div><div class="speaker">Спикер: Нұрлан Иманғалиев, Білім-Инновация ХҚҚ</div>
+  
+<div class="q" data-name="s1_rating" data-required="1">
+  <div class="ql"><span class="n">4</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s1_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s1_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s1_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s1_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s1_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s1_comment">
+  <label class="ql"><span class="n">5</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s1_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+  
+<section class="session">
+  <div class="tag">Сессия 2</div>
+  <h3>Улучшение педагогической практики на основе данных и обратной связи</h3><div class="sub">Часть 2, воркшоп</div><div class="speaker">Спикер: Жайнагуль Ибраева</div>
+  
+<div class="q" data-name="s2_rating" data-required="1">
+  <div class="ql"><span class="n">6</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s2_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s2_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s2_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s2_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s2_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s2_comment">
+  <label class="ql"><span class="n">7</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s2_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+  
+<section class="session">
+  <div class="tag">Сессия 3</div>
+  <h3>Панельная дискуссия: «Неравенство в образовании» / «Білім берудегі теңсіздік»</h3><div class="speaker">Спикеры: Гульнара Салмен, Райымбек Қадіров, Арафат Нурлаков, Бексултан Жеңіс (4 поток), участники 3 потока</div>
+  
+<div class="q" data-name="s3_rating" data-required="1">
+  <div class="ql"><span class="n">8</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s3_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s3_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s3_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s3_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s3_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s3_comment">
+  <label class="ql"><span class="n">9</span>Комментарий для спикеров (по желанию) <span class="kz">/ Спикерлерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s3_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+  
+<section class="session">
+  <div class="tag">Сессия 4</div>
+  <h3>Тимбилдинг / Тимбилдинг</h3><div class="sub">Для участников 3-го и 4-го потоков</div>
+  
+<div class="q" data-name="s4_rating" data-required="1">
+  <div class="ql"><span class="n">10</span>Насколько полезным был тимбилдинг? <span class="kz">/ Тимбилдинг сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s4_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s4_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s4_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s4_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s4_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s4_liked">
+  <label class="ql"><span class="n">11</span>Что вам понравилось больше всего? <span class="kz">/ Сізге ең қатты не ұнады?</span></label>
+  <textarea name="s4_liked" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+</div>
+<div class="step" data-step="3">
+  <div data-show="stream=3 поток">
+    <h2>Шаг 3. День 2 — 20 декабря. 3 поток <span class="kz">/ 2-күн — 20 желтоқсан. 3-лег</span></h2>
+    
+<section class="session" data-show="track=Research">
+  <div class="tag">Сессия 5</div>
+  <h3>Профтрек Research / Research профтрегі</h3><div class="speaker">Спикер: Камила Ковязина</div>
+  
+<div class="q" data-name="s5_rating" data-required="1">
+  <div class="ql"><span class="n">12</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s5_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s5_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s5_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s5_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s5_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s5_comment">
+  <label class="ql"><span class="n">13</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s5_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+    
+<section class="session" data-show="track=Educational Management">
+  <div class="tag">Сессия 6</div>
+  <h3>Профтрек Educational Management / Educational Management профтрегі</h3><div class="speaker">Спикер: Райхан Борлықбаева</div>
+  
+<div class="q" data-name="s6_rating" data-required="1">
+  <div class="ql"><span class="n">14</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s6_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s6_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s6_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s6_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s6_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s6_comment">
+  <label class="ql"><span class="n">15</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s6_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+  </div>
+  <div data-show="stream=4 поток">
+    <h2>Шаг 3. День 2 — 20 декабря. 4 поток <span class="kz">/ 2-күн — 20 желтоқсан. 4-лег</span></h2>
+    
+<section class="session">
+  <div class="tag">Предметная сессия</div>
+  <h3>Предметная сессия: <span class="subj-name"></span></h3><div class="sub">Пәндік сессия</div>
+  
+<div class="q" data-name="s7_rating" data-required="1">
+  <div class="ql"><span class="n">16</span>Насколько полезной была для вас предметная сессия? <span class="kz">/ Пәндік сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s7_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s7_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s7_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s7_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s7_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s7_comment">
+  <label class="ql"><span class="n">17</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s7_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</section>
+    
+<section class="session">
+  <div class="tag">Дополнительная сессия</div>
+  <h3>Для классных руководителей / Сынып жетекшілеріне арналған қосымша сессия</h3><div class="speaker">Спикер: Ұлжан Бекбенбетова</div>
+  
+<div class="q" data-name="s8_attended" data-required="1">
+  <div class="ql"><span class="n"></span>Вы участвовали в этой сессии? <span class="kz">/ Сіз осы сессияға қатыстыңыз ба?</span> <b class="star">*</b></div>
+  <div class="choices"><label class="c"><input type="radio" name="s8_attended" value="Да"><span>Да / Иә</span></label><label class="c"><input type="radio" name="s8_attended" value="Нет"><span>Нет / Жоқ</span></label></div>
+  <div class="err">Пожалуйста, выберите вариант / Нұсқаны таңдаңыз</div>
+</div><div data-show="s8_attended=Да">
+<div class="q" data-name="s8_rating" data-required="1">
+  <div class="ql"><span class="n">18</span>Насколько полезной была для вас сессия? <span class="kz">/ Сессия сіз үшін қаншалықты пайдалы болды?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="s8_rating" value="1"><span>1</span></label><label class="r"><input type="radio" name="s8_rating" value="2"><span>2</span></label><label class="r"><input type="radio" name="s8_rating" value="3"><span>3</span></label><label class="r"><input type="radio" name="s8_rating" value="4"><span>4</span></label><label class="r"><input type="radio" name="s8_rating" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не полезно / мүлдем пайдалы емес</span><span>5 — очень полезно / өте пайдалы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+<div class="q" data-name="s8_comment">
+  <label class="ql"><span class="n">19</span>Комментарий для спикера (по желанию) <span class="kz">/ Спикерге пікіріңіз (қалауыңыз бойынша)</span></label>
+  <textarea name="s8_comment" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div></div>
+</section>
+  </div>
+</div>
+<div class="step" data-step="4">
+  <h2>Шаг 4. Промежуточный итог: подготовка портфолио <span class="kz">/ Аралық қорытынды: портфолионы дайындау</span></h2>
+  <div class="speaker">Спикер: Камила Акимжан, T&amp;S</div>
+  
+<div class="q" data-name="p_clarity" data-required="1">
+  <div class="ql"><span class="n">20</span>Насколько вам понятен ваш профиль? <span class="kz">/ Профиліңіз сізге қаншалықты түсінікті?</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="p_clarity" value="1"><span>1</span></label><label class="r"><input type="radio" name="p_clarity" value="2"><span>2</span></label><label class="r"><input type="radio" name="p_clarity" value="3"><span>3</span></label><label class="r"><input type="radio" name="p_clarity" value="4"><span>4</span></label><label class="r"><input type="radio" name="p_clarity" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — совсем не понятен / мүлдем түсініксіз</span><span>5 — полностью понятен / толық түсінікті</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="p_difficult">
+  <label class="ql"><span class="n">21</span>Что вам было трудно заполнять? <span class="kz">/ Толтыру барысында сізге не қиын болды?</span></label>
+  <textarea name="p_difficult" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+  
+<div class="q" data-name="p_purpose" data-required="1">
+  <div class="ql"><span class="n">22</span>Понимаете ли вы, для чего собираются данные? <span class="kz">/ Деректердің не үшін жиналатынын түсінесіз бе?</span> <b class="star">*</b></div>
+  <div class="choices"><label class="c"><input type="radio" name="p_purpose" value="Да"><span>Да / Иә</span></label><label class="c"><input type="radio" name="p_purpose" value="Частично"><span>Частично / Ішінара</span></label><label class="c"><input type="radio" name="p_purpose" value="Нет"><span>Нет / Жоқ</span></label></div>
+  <div class="err">Пожалуйста, выберите вариант / Нұсқаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="p_improve">
+  <label class="ql"><span class="n">23</span>Что вы сделаете для улучшения своего профиля? <span class="kz">/ Профиліңізді жақсарту үшін не істейсіз?</span></label>
+  <textarea name="p_improve" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</div>
+<div class="step" data-step="5">
+  <h2>Шаг 5. Итоги семинара <span class="kz">/ Семинар қорытындысы</span></h2>
+  
+<div class="q" data-name="overall" data-required="1">
+  <div class="ql"><span class="n">24</span>Общая оценка семинара <span class="kz">/ Семинарға жалпы бағаңыз</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="overall" value="1"><span>1</span></label><label class="r"><input type="radio" name="overall" value="2"><span>2</span></label><label class="r"><input type="radio" name="overall" value="3"><span>3</span></label><label class="r"><input type="radio" name="overall" value="4"><span>4</span></label><label class="r"><input type="radio" name="overall" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — очень низкая / өте төмен</span><span>5 — отличная / өте жақсы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="takeaway">
+  <label class="ql"><span class="n">25</span>Ваш главный вывод с семинара <span class="kz">/ Семинардан алған басты түйініңіз</span></label>
+  <textarea name="takeaway" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+  
+<div class="q" data-name="organization" data-required="1">
+  <div class="ql"><span class="n">26</span>Оцените организацию семинара <span class="kz">/ Семинардың ұйымдастырылуын бағалаңыз</span> <b class="star">*</b></div>
+  <div class="scale"><label class="r"><input type="radio" name="organization" value="1"><span>1</span></label><label class="r"><input type="radio" name="organization" value="2"><span>2</span></label><label class="r"><input type="radio" name="organization" value="3"><span>3</span></label><label class="r"><input type="radio" name="organization" value="4"><span>4</span></label><label class="r"><input type="radio" name="organization" value="5"><span>5</span></label></div>
+  <div class="ends"><span>1 — очень плохо / өте нашар</span><span>5 — отлично / өте жақсы</span></div>
+  <div class="err">Пожалуйста, выберите оценку / Бағаны таңдаңыз</div>
+</div>
+  
+<div class="q" data-name="topics">
+  <label class="ql"><span class="n">27</span>Какие темы вы хотели бы рассмотреть на следующем семинаре? <span class="kz">/ Келесі семинарда қандай тақырыптарды қарастырғыңыз келеді?</span></label>
+  <textarea name="topics" rows="3" placeholder="Ваш ответ / Жауабыңыз"></textarea>
+  <div class="err">Пожалуйста, ответьте / Жауап беріңіз</div>
+</div>
+</div>
+    <div class="nav">
+      <button type="button" class="btn-s" id="back" hidden>← Назад / Артқа</button>
+      <button type="button" class="btn-p" id="next">Далее / Әрі қарай →</button>
+    </div>
+    <div class="senderr" id="senderr">Не удалось отправить. Проверьте интернет и попробуйте ещё раз. / Жіберу мүмкін болмады. Қайталап көріңіз.</div>
+  </form>
+
+  <div class="done" id="done">
+    <div class="big">🙏</div>
+    <h2>Спасибо за обратную связь!</h2>
+    <h2 class="kz">Кері байланысыңыз үшін рақмет!</h2>
+  </div>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('f'),steps=[].slice.call(f.querySelectorAll('.step')),
+      cur=0,TOTAL=steps.length,next=document.getElementById('next'),back=document.getElementById('back');
+  function val(name){var el=f.elements[name];if(!el)return '';if(el.length!==undefined&&!el.tagName){for(var i=0;i<el.length;i++)if(el[i].checked)return el[i].value;return ''}return el.type==='radio'?(el.checked?el.value:''):el.value}
+  function visible(el){for(var n=el;n&&n!==f;n=n.parentElement)if(n.hasAttribute('data-hidden'))return false;return true}
+  function applyConditions(){
+    f.querySelectorAll('[data-show]').forEach(function(el){
+      var p=el.getAttribute('data-show').split('='),ok=val(p[0])===p[1];
+      if(ok)el.removeAttribute('data-hidden');else el.setAttribute('data-hidden','');
+    });
+    var s=val('subject');f.querySelectorAll('.subj-name').forEach(function(x){x.textContent=s});
+  }
+  function render(){
+    steps.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    back.hidden=cur===0;
+    next.textContent=cur===TOTAL-1?'Отправить / Жіберу':'Далее / Әрі қарай →';
+    document.getElementById('bar').style.width=((cur+1)/TOTAL*100)+'%';
+    document.getElementById('pinfo').textContent='Шаг '+(cur+1)+' из '+TOTAL+' / '+(cur+1)+'-қадам, барлығы '+TOTAL;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function validate(step){
+    var ok=true,first=null;
+    step.querySelectorAll('.q[data-required]').forEach(function(q){
+      if(!visible(q)){q.classList.remove('invalid');return}
+      var bad=!val(q.getAttribute('data-name')).trim();
+      q.classList.toggle('invalid',bad);if(bad){ok=false;first=first||q}
+    });
+    if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+    return ok;
+  }
+  f.addEventListener('change',function(e){
+    applyConditions();
+    var q=e.target.closest('.q');if(q)q.classList.remove('invalid');
+  });
+  back.onclick=function(){if(cur>0){cur--;render()}};
+  next.onclick=function(){
+    if(!validate(steps[cur]))return;
+    if(cur<TOTAL-1){cur++;render();return}
+    submit();
+  };
+  var ENDPOINT='https://formsubmit.co/ajax/i.ismailova2014@gmail.com';
+  function label(el){var q=el.closest('.q'),t=q?q.querySelector('.ql'):null;if(!t)return el.name;
+    var n=t.querySelector('.n'),txt=t.cloneNode(true);[].forEach.call(txt.querySelectorAll('.n,.kz,.star'),function(x){x.remove()});
+    var main=txt.textContent.replace(/\s+/g,' ').trim(),sess=q.closest('.session'),pre='';
+    if(sess){var tg=sess.querySelector('.tag');pre=tg?tg.textContent.trim()+' — ':''}
+    return (n&&n.textContent?n.textContent+'. ':'')+pre+main}
+  function submit(){
+    if(f.elements._honey.value)return;
+    var data={_subject:'Анкета семинара: новый ответ',_template:'table',_captcha:'false'},answered={};
+    [].forEach.call(f.elements,function(el){
+      if(!el.name||el.name==='_honey'||!visible(el))return;
+      if(el.type==='radio'){if(el.checked)data[label(el)]=el.value;return}
+      data[label(el)]=el.value.trim()||'—';
+    });
+    next.disabled=true;document.getElementById('senderr').style.display='none';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status)})})
+      .then(function(){
+        f.style.display='none';document.querySelector('.progress').style.display='none';
+        document.getElementById('pinfo').style.display='none';
+        document.getElementById('done').style.display='block';window.scrollTo(0,0)})
+      .catch(function(){document.getElementById('senderr').style.display='block';next.disabled=false});
+  }
+  applyConditions();render();
+})();
+</script>
+</body>
+</html>
